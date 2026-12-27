@@ -480,7 +480,7 @@ class AccessibilityDeviceController(
     }
 
     override suspend fun setText(node: UiNode, text: String): Boolean {
-        if (com.phoneuse.velo.AppGuard.shared.shouldBlock(node.packageName)) return false
+        if (com.phoneuse.velo.AppGuard.shared.shouldBlock()) return false
         val s = service()
         val reader = AccessibilityTreeReader(s)
         val args = Bundle().apply {
