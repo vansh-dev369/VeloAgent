@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">VeloAgent</string>
+    <string name="accessibility_service_description">VeloAgent ek fast, lightweight AI phone assistant hai jo sirf aapke diye kaam ke liye screen padhta hai, tap/type karta hai aur apps switch karta hai. Smart App Guard aapki chuni hui protected apps (UPI, Banking, Passwords) par auto-pause ho jata hai aur unhe chhoota bhi nahi.</string>
+</resources>
