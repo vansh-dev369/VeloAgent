@@ -109,7 +109,17 @@ fun VeloHubScreen(
     var showHfInput by remember { mutableStateOf(false) }
     var appQuery by remember { mutableStateOf("") }
     var showAllApps by remember { mutableStateOf(false) }
+    var showVoiceLock by remember { mutableStateOf(false) }
     var crashText by remember { mutableStateOf(CrashGuard.read()) }
+
+    if (showVoiceLock) {
+        androidx.activity.compose.BackHandler { showVoiceLock = false }
+        com.phoneuse.velo.voice.VeloVoiceScreen(
+            onBack = { showVoiceLock = false },
+            modifier = modifier,
+        )
+        return
+    }
 
     val accessibilityOn = remember(resumeTick) { Permissions.status(context, PermissionKey.ACCESSIBILITY).granted }
     val batteryOk = remember(resumeTick) { VeloHealth.isIgnoringBatteryOptimizations(context) }
@@ -183,6 +193,16 @@ fun VeloHubScreen(
                         onClick = { scope.launch { settings.setControlSpeed(ControlSpeed.NORMAL) } },
                     )
                 }
+            }
+
+            // Wake Word & Owner Voice Lock entry
+            CardBox {
+                ActionRow(
+                    title = "Wake Word & Owner Voice Lock",
+                    sub = "Custom wake word · Sirf aapki voice par command · Screen-OFF support",
+                    accent = true,
+                    onClick = { showVoiceLock = true },
+                )
             }
 
             // 2. Zero-Manual-Key AI Sign-In Hub

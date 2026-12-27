@@ -228,6 +228,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/attachment_paths" />
         </provider>
+
+        <service
+            android:name=".velo.voice.WakeWordForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
     </application>
 
 </manifest>
