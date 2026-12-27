@@ -185,8 +185,6 @@ class AppGuard(
         private const val KEY_PROTECTED = "protected_pkgs"
         private const val KEY_ALLOWED = "allowed_pkgs"
 
-        val shared = AppGuard()
-
         /** Pre-loaded UPI, Indian banking, and password-manager presets (Blocklist default). */
         val PRESETS: List<ProtectedPreset> = listOf(
             ProtectedPreset("com.phonepe.app", "PhonePe", "UPI"),
@@ -205,6 +203,8 @@ class AppGuard(
         )
 
         val DEFAULT_PROTECTED_PACKAGES: Set<String> = PRESETS.map { it.packageName }.toSet()
+
+        val shared: AppGuard by lazy { AppGuard() }
 
         fun knownLabel(pkg: String): String? = PRESETS.firstOrNull { it.packageName == pkg }?.label
     }
